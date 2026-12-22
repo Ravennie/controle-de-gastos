@@ -89,7 +89,7 @@ export class Vault<T> {
     const salt = random(32)
     const cred = await navigator.credentials.create({
       publicKey: {
-        challenge: random(32), rp: { name: 'Controle de Gastos' },
+        challenge: random(32), rp: { name: 'Folgômetro' },
         user: { id: random(16), name: 'Meu cofre', displayName: 'Meu cofre' },
         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
         authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },

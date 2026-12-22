@@ -10,6 +10,7 @@ import { HomeView } from './Home'
 import type { Draft } from './QuickAdd'
 import { InstallmentsView, SheetView } from './Plan'
 import { InboxSheet, ReduceView, SettingsView } from './Views'
+import { Logo } from './ui'
 
 type Tab = 'month' | 'sheet' | 'plans' | 'reduce' | 'settings'
 const TABS: [Tab, string, typeof Settings][] = [['month', 'Início', House], ['sheet', 'Planilha', Table2], ['plans', 'Parcelas', CreditCard], ['reduce', 'Reduzir', Scissors], ['settings', 'Ajustes', Settings]]
@@ -117,6 +118,7 @@ export function App() {
           offPasskey={() => void vault!.disablePasskey().then(() => setNotice('Biometria desativada.'))} />}
       </main>
       <nav className="nav" aria-label="Principal">
+        <Logo />
         {TABS.map(([id, label, Icon]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon size={20} /><span>{label}</span></button>)}
       </nav>
       {form && <EntryForm entry={form.entry} nature={form.nature} draft={form.draft} month={form.month} today={today} onClose={() => setForm(null)}

@@ -2,6 +2,7 @@ import { createElement, useState, type FormEvent } from 'react'
 import { ArrowRight, Fingerprint } from 'lucide-react'
 import { MIN_PASS, Vault, type Envelope } from './lib/vault'
 import { emptyData, type Data } from './lib/bank'
+import { Logo } from './ui'
 
 type Opened = (vault: Vault<Data> | null, data: Data) => void
 
@@ -34,6 +35,7 @@ export function Lock({ env, onOpen, onDemo }: { env?: Envelope; onOpen: Opened; 
     <main className="lock">
       {createElement('light-ring')}
       <div className="lock-body">
+        <div className="brand"><Logo />Folgômetro</div>
         <h1>{env ? 'Seu dinheiro, mês a mês.' : 'Veja a folga antes do mês chegar.'}</h1>
         <p>{file ? 'Digite a senha usada quando este backup foi feito.' : env ? 'Abra seu cofre para continuar.' : `Crie uma senha com ${MIN_PASS} caracteres ou mais. Ela cifra tudo neste aparelho e não pode ser recuperada.`}</p>
         <form onSubmit={submit}>

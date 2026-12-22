@@ -1,8 +1,10 @@
-# Controle de Gastos
+<img src="site/logo.svg" width="72" alt="">
 
-App pessoal (PWA) de planejamento financeiro mensal: entradas, contas fixas, parcelas e a folga de cada mês. Os dados ficam cifrados no seu aparelho; o servidor só consulta a Pluggy, e apenas se você conectar os bancos.
+# Folgômetro
 
-![Capa do vídeo de apresentação](video/capa.jpg)
+App de controle de gastos (PWA) para planejar o mês: entradas, contas fixas, parcelas e a folga de cada mês. Os dados ficam cifrados no seu aparelho; o servidor só consulta a Pluggy, e apenas se você conectar os bancos.
+
+**Guia de instalação passo a passo: https://folgometro.vercel.app**
 
 ## Instalar no PC (Windows)
 
@@ -30,11 +32,9 @@ Cada comando deve mostrar um número de versão. Se aparecer "não é reconhecid
 
 ```bat
 cd %USERPROFILE%\Documents
-git clone https://github.com/Ravennie/controle-de-gastos.git
+git clone --depth 1 https://github.com/Ravennie/controle-de-gastos.git
 cd controle-de-gastos
 ```
-
-O repositório é privado: na primeira vez, o Git abre o navegador para você entrar no GitHub com uma conta que tenha acesso.
 
 ### 4. Instale as dependências
 
@@ -83,7 +83,6 @@ A versão publicada na internet e a do `localhost` também têm cofres separados
 | O que aparece | O que fazer |
 | --- | --- |
 | `npm.ps1 não pode ser carregado` | Você está no PowerShell. Use o Prompt de Comando (`cmd`). |
-| `Repository not found` ao baixar | A conta do GitHub usada não tem acesso ao repositório. |
 | O endereço mostrado é `localhost:5174`, não `5173` | O app já está aberto em outra janela. Feche-a e rode de novo: em outro endereço, seu cofre não aparece. |
 | "Os bancos ainda não foram conectados no servidor" | Falta configurar a Pluggy (abaixo). O resto do app funciona sem ela. |
 
@@ -129,4 +128,8 @@ npm test         # testes
 npm run build    # checagem de tipos e versão de produção em dist/
 ```
 
-O vídeo de apresentação e como editá-lo estão em [`video/`](video/LEIA-ME.md).
+O site que ensina a instalar fica em [`site/`](site/index.html): HTML, CSS e JavaScript puros, sem etapa de build.
+
+## Licença
+
+[MIT](LICENSE). A fonte Inter usa a [SIL Open Font License](https://openfontlicense.org).

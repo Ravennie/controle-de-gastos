@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Folgômetro: controle de gastos no seu computador</title>
+  <meta name="description" content="Folgômetro é um app de controle de gastos gratuito e de código aberto para ver a folga de cada mês. Aprenda a instalar em 5 passos, sem saber programar.">
+  <meta name="theme-color" content="#03141b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Folgômetro">
+  <meta property="og:url" content="https://folgometro.vercel.app/">
+  <meta property="og:image" content="https://folgometro.vercel.app/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://folgometro.vercel.app/">
+  <meta property="og:description" content="Veja a folga antes do mês chegar. App gratuito, instalado no seu computador em 5 passos.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="anel.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#instalar">Pular para a instalação</a>
+<div id="luz" aria-hidden="true"><light-ring></light-ring></div>
+
+<header class="hero">
+  <div>
+    <img class="logo" src="logo.svg" width="92" height="84" alt="">
+    <h1>Folgômetro</h1>
+    <p>Controle de gastos que mostra a folga antes do mês chegar. Gratuito, no seu computador.</p>
+    <a class="cta" href="#instalar">Instalar em 5 passos<svg viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></a>
+    <a class="ghost" href="https://github.com/Ravennie/controle-de-gastos">Ver o código no GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="app" aria-labelledby="t-app">
+    <h2 id="t-app">Quanto sobra, mês a mês</h2>
+    <div class="nav" role="tablist" aria-label="Telas do app">
+      <button role="tab" id="aba-inicio" aria-controls="tela" aria-selected="true" data-tela="inicio" data-texto="A folga do mês, já descontado o que ainda vai sair." data-alt="Tela inicial com folga do mês, gráfico de gastos, parcelas e lançamentos">Início</button>
+      <button role="tab" id="aba-planilha" aria-controls="tela" aria-selected="false" tabindex="-1" data-tela="planilha" data-texto="Doze meses lado a lado. O mês apertado aparece antes de chegar." data-alt="Planilha com barras de folga e valores dos próximos doze meses">Planilha</button>
+      <button role="tab" id="aba-parcelas" aria-controls="tela" aria-selected="false" tabindex="-1" data-tela="parcelas" data-texto="Quanto falta em cada compra e quando ela termina." data-alt="Lista de compras parceladas, com o que falta pagar em cada uma">Parcelas</button>
+      <button role="tab" id="aba-reduzir" aria-controls="tela" aria-selected="false" tabindex="-1" data-tela="reduzir" data-texto="Simule o corte de um gasto sem mexer no seu planejamento." data-alt="Tela com gastos por categoria e simulação de cortes">Reduzir</button>
+    </div>
+    <div id="tela" role="tabpanel" aria-labelledby="aba-inicio">
+      <p id="legenda" aria-live="polite">A folga do mês, já descontado o que ainda vai sair.</p>
+      <picture>
+        <source media="(max-width: 700px)" srcset="telas/inicio-cel.webp" width="780" height="1600">
+        <img src="telas/inicio-pc.webp" width="2150" height="1125" alt="Tela inicial com folga do mês, gráfico de gastos, parcelas e lançamentos">
+      </picture>
+    </div>
+    <p class="hint">Telas reais do app, com dados de exemplo.</p>
+  </section>
+
+  <section class="instalar" id="instalar" aria-labelledby="t-instalar">
+    <aside class="progresso">
+      <div class="anel">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g id="arcos"></g></svg>
+        <p role="status"><strong id="conta">0 de 5</strong><span id="agora">Comece pelo passo 1</span></p>
+      </div>
+    </aside>
+
+    <div class="passos">
+      <h2 id="t-instalar">Instale em 5 passos</h2>
+      <p class="intro">Você não precisa saber programar: é copiar, colar e apertar Enter. Marque cada passo ao terminar.</p>
+      <p class="so-celular">A instalação é feita no computador. Abra este site por lá para copiar os comandos.</p>
+      <fieldset class="segments">
+        <legend class="hidden">Seu computador</legend>
+        <label><input type="radio" name="so" value="win" checked><span>Windows</span></label>
+        <label><input type="radio" name="so" value="unix"><span>Mac ou Linux</span></label>
+      </fieldset>
+
+      <ol>
+        <li class="panel passo" data-nome="Programas">
+          <h3>Instale os dois programas</h3>
+          <p>Baixe, abra o instalador e avance com as opções padrão.</p>
+          <div class="baixar">
+            <a class="tile ice" href="https://nodejs.org/pt/download"><span><strong>Node.js</strong><small>Versão LTS. Faz o app rodar.</small></span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="tile coral" href="https://git-scm.com/downloads"><span><strong>Git</strong><small>Baixa e atualiza o app.</small></span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </li>
+
+        <li class="panel passo" data-nome="Terminal">
+          <h3>Abra o terminal</h3>
+          <p class="win">Aperte a tecla <kbd>Windows</kbd>, digite <kbd>cmd</kbd> e tecle <kbd>Enter</kbd>. Na janela preta que abrir, cole:</p>
+          <p class="unix">No Mac, aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <kbd>Terminal</kbd> e tecle <kbd>Enter</kbd>. No Linux, abra o Terminal pelo menu. Na janela, cole:</p>
+          <pre><code>node -v
+git --version</code></pre>
+          <p class="hint">Deu certo se aparecerem dois números de versão. Se um deles não for reconhecido, feche a janela e abra outra.</p>
+        </li>
+
+        <li class="panel passo" data-nome="Download">
+          <h3>Baixe o app</h3>
+          <p>Isto cria a pasta <b>controle-de-gastos</b> <span class="win">dentro de Documentos.</span><span class="unix">na sua pasta pessoal.</span></p>
+          <pre class="win"><code>cd %USERPROFILE%\Documents
+git clone --depth 1 https://github.com/Ravennie/controle-de-gastos.git
+cd controle-de-gastos</code></pre>
+          <pre class="unix"><code>cd ~
+git clone --depth 1 https://github.com/Ravennie/controle-de-gastos.git
+cd controle-de-gastos</code></pre>
+        </li>
+
+        <li class="panel passo" data-nome="Preparação">
+          <h3>Prepare o app</h3>
+          <p>Na mesma janela. Pode levar alguns minutos.</p>
+          <pre><code>npm install</code></pre>
+        </li>
+
+        <li class="panel passo" data-nome="Abrir">
+          <h3>Abra e crie seu cofre</h3>
+          <pre><code>npm run dev</code></pre>
+          <p>Deixe a janela aberta e acesse <a href="http://localhost:5173">localhost:5173</a> no Chrome ou no Edge. Crie uma senha com 12 caracteres ou mais, ou toque em <b>Ver com dados de exemplo</b> para só conhecer.</p>
+          <p class="aviso"><strong>Guarde bem essa senha.</strong> Ela cifra seus dados, e ninguém consegue recuperá-la.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="depois" aria-labelledby="t-depois">
+    <h2 id="t-depois">No dia a dia</h2>
+    <div class="dupla">
+      <article class="panel">
+        <h3>Abrir de novo</h3>
+        <p>Abra o terminal e cole. Para fechar o app, aperte <kbd>Ctrl + C</kbd>.</p>
+        <pre class="win"><code>cd %USERPROFILE%\Documents\controle-de-gastos
+npm run dev</code></pre>
+        <pre class="unix"><code>cd ~/controle-de-gastos
+npm run dev</code></pre>
+      </article>
+      <article class="panel">
+        <h3>Atualizar</h3>
+        <p>Traz a versão mais nova. Seus lançamentos continuam no navegador.</p>
+        <pre class="win"><code>cd %USERPROFILE%\Documents\controle-de-gastos
+git pull
+npm install</code></pre>
+        <pre class="unix"><code>cd ~/controle-de-gastos
+git pull
+npm install</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="duvidas" aria-labelledby="t-duvidas">
+    <h2 id="t-duvidas">Se algo travar</h2>
+    <div class="panel">
+      <details><summary>Apareceu “npm.ps1 não pode ser carregado”</summary><p>Você está no PowerShell. Feche a janela e abra o Prompt de Comando: tecla Windows, <kbd>cmd</kbd>, Enter.</p></details>
+      <details><summary>O endereço mostrado é localhost:5174, e não 5173</summary><p>O app já está aberto em outra janela do terminal. Feche a outra e rode <kbd>npm run dev</kbd> de novo. Em outro endereço, o seu cofre não aparece.</p></details>
+      <details><summary>Onde ficam os meus dados?</summary><p>No navegador em que você usa o app, cifrados com a sua senha. Eles só saem do aparelho se você baixar um backup. A conexão com bancos é opcional e, nela, a Pluggy faz a intermediação e tem acesso ao que você autorizar.</p></details>
+      <details><summary>Como faço backup ou levo meus dados para outro computador?</summary><p>Em <b>Ajustes</b>, baixe o backup (arquivo <b>.gastos</b>) com frequência: limpar os dados do navegador apaga o cofre. No outro computador, escolha <b>Restaurar backup</b> na tela inicial e digite a mesma senha.</p></details>
+      <details><summary>Dá para conectar meu banco?</summary><p>Sim, pelo Open Finance, com uma conta na Pluggy. É uma etapa mais técnica, e o app funciona sem ela. <a href="https://github.com/Ravennie/controle-de-gastos#conectar-os-bancos-opcional">Ver o passo a passo</a></p></details>
+      <details><summary>Dá para usar no celular?</summary><p>Sim, publicando a sua própria cópia na Vercel, protegida por login. <a href="https://github.com/Ravennie/controle-de-gastos#publicar-na-vercel-opcional">Ver como publicar</a></p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="logo.svg" width="48" height="44" alt="">
+  <p>Gratuito e de código aberto, sob a licença MIT.</p>
+  <a class="ghost" href="https://github.com/Ravennie/controle-de-gastos">github.com/Ravennie/controle-de-gastos</a>
+</footer>
+</body>
+</html>

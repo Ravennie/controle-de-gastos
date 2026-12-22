@@ -5,6 +5,7 @@ body { background: #03141b; color: #f4efee; font: 500 16px/1.45 Inter, system-ui
 main { position: relative; isolation: isolate; min-height: 100dvh; padding: 24px; background: url(/art/fundo.jpg) 60% 0 / cover; display: grid; align-content: center; justify-content: center; grid-template-columns: minmax(0, 340px); text-align: center; }
 light-ring { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 light-ring canvas { display: block; width: 100%; height: 100%; }
+.brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; font-size: 20px; font-weight: 650; letter-spacing: -.03em; }
 h1 { font-size: 30px; font-weight: 650; line-height: 1.12; letter-spacing: -.035em; }
 p { color: #cdbbb9; margin: 10px 0 18px; font-size: 15px; }
 form { display: grid; gap: 10px; }

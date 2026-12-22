@@ -1,5 +1,5 @@
 {
-  "name": "Controle de Gastos", "short_name": "Gastos", "lang": "pt-BR", "start_url": "/", "display": "standalone",
+  "name": "Folgômetro", "short_name": "Folgômetro", "lang": "pt-BR", "start_url": "/", "display": "standalone",
   "background_color": "#03141b", "theme_color": "#03141b",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },

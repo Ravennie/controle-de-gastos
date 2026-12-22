@@ -60,3 +60,6 @@ export function Blocks({ done, total }: { done: number; total: number }) {
     </span>
   )
 }
+
+/** Medidor da folga: coral é o que saiu, azul é o que sobra. */
+export const Logo = () => <svg className="logo" aria-hidden viewBox="4 5 92 84"><g fill="none" strokeWidth="13" strokeLinecap="round"><path stroke="#e34b26" d="M23.13 76.87A38 38 0 0 1 65.46 15.29"/><path stroke="#a3d0db" d="M81.50 28.75A38 38 0 0 1 76.87 76.87"/><path stroke="#f4efee" strokeWidth="9" d="M50 50 63.50 33.91"/></g></svg>
