@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#03141b" />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="stylesheet" href="/login.css" />
+    <script src="/login.js" defer></script>
+    <script src="/art/anel.js" defer></script>
+    <title>Entrar</title>
+  </head>
+  <body>
+    <main>
+      <light-ring></light-ring>
+      <h1>Acesso pessoal</h1>
+      <p>Entre para abrir o app. Depois, seu cofre pede a senha dele.</p>
+      <form>
+        <input name="user" placeholder="Login" aria-label="Login" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        <input name="password" type="password" placeholder="Senha do login" aria-label="Senha do login" autocomplete="current-password" required />
+        <p class="error" role="alert" hidden></p>
+        <button>Entrar</button>
+      </form>
+    </main>
+  </body>
+</html>

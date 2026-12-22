@@ -1,0 +1,9 @@
+#stage { width: 432px; height: 768px; perspective: 1100px; }
+#bg { inset: -40px; background-position: 72% 0; }
+canvas { width: 432px; height: 768px; }
+#mask { position: absolute; inset: 0; }
+.world .app > main { width: 432px; }
+.world .grid th:first-child { position: static; background: none; }
+#pass { left: 106px; top: 432px; width: 220px; height: 44px; border-radius: 14px; font-size: 26px; line-height: 40px; padding-left: 16px; }
+#cta { top: 440px; width: 284px; margin-left: -142px; font-size: 17px; padding: 11px 0; }
+.world .entries { overflow: visible !important; }
