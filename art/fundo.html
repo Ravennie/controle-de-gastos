@@ -1,19 +1,13 @@
-<!doctype html><meta charset="utf-8"><title>Fundo do app</title>
-<style>body{margin:0;background:#03141b}canvas{display:block}</style>
+<!doctype html><meta charset="utf-8"><title>Fundo escuro do app</title>
+<style>body{margin:0;background:#000}canvas{display:block}</style>
 <canvas id="fundo" width="1920" height="1200"></canvas>
 <script>
+// Grafite da Brandier: manchas largas e macias sobre preto, sem cor. O grão evita faixas no degradê
 let seed = 7
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 1.2
-const start = id => { const c = document.getElementById(id), g = c.getContext('2d'); g.fillStyle = '#03141b'; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'lighter'; return [g, c.width, c.height] }
-const glow = (g, x, y, r, color, sy = 1) => { g.save(); g.translate(x, y); g.scale(1, sy); const k = g.createRadialGradient(0, 0, 0, 0, 0, r); k.addColorStop(0, color); k.addColorStop(1, 'transparent'); g.fillStyle = k; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore() }
-const streak = (g, x, y, len, w, rgb, a, blur) => { const k = g.createLinearGradient(x, 0, x + len, 0); k.addColorStop(0, `rgba(${rgb},${a})`); k.addColorStop(.35, `rgba(${rgb},${a * .45})`); k.addColorStop(1, `rgba(${rgb},0)`); g.filter = `blur(${blur}px)`; g.fillStyle = k; g.fillRect(x, y, len, w); g.filter = 'none' }
-const grain = (g, w, h, n) => { const d = g.getImageData(0, 0, w, h); for (let i = 0; i < d.data.length; i += 4) { const v = (rnd() - .5) * n; d.data[i] += v; d.data[i + 1] += v; d.data[i + 2] += v } g.putImageData(d, 0, 0) }
-const ICE = '170,218,230', BLUE = '50,130,155', LILAC = '205,187,185', FIRE = '240,80,38', PEACH = '244,170,145'
-{
-  const [g, w, h] = start('fundo')
-  glow(g, 760, -160, 1150, 'rgba(20,104,132,.62)', .75); glow(g, 1750, 900, 900, 'rgba(110,24,18,.5)', .7); glow(g, 60, 1150, 700, 'rgba(0,82,108,.45)', .7); glow(g, 1900, 760, 520, 'rgba(227,75,38,.24)', .5)
-  for (let i = 0; i < 34; i++) { const len = 700 + rnd() * 900; g.save(); g.translate(w + 60, 0); g.scale(-1, 1); streak(g, 0, 560 + gauss() * 260, len, 8 + rnd() * 34, [FIRE, PEACH, LILAC, BLUE][i % 4], .05 + rnd() * .09, 14 + rnd() * 16); g.restore() }
-  grain(g, w, h, 7)
-}
-document.title = 'pronto'
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+const c = document.getElementById('fundo'), g = c.getContext('2d', { willReadFrequently: true }), W = c.width, H = c.height
+g.fillStyle = '#0e0e10'; g.fillRect(0, 0, W, H)
+const blob = (x, y, r, rgb, sy) => { g.save(); g.translate(x, y); g.scale(1, sy); const k = g.createRadialGradient(0, 0, 0, 0, 0, r); for (const [p, a] of [[0, 1], [.5, .96], [.68, .74], [.82, .36], [.92, .1], [1, 0]]) k.addColorStop(p, `rgba(${rgb},${a})`); g.fillStyle = k; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore() }
+blob(1750, 640, 860, '31,31,34', .95); blob(980, 1330, 820, '31,31,34', .6); blob(300, 380, 980, '44,44,48', .95)
+const d = g.getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const v = (rnd() - .5) * 3.5; d.data[i] += v; d.data[i + 1] += v; d.data[i + 2] += v } g.putImageData(d, 0, 0)
 </script>

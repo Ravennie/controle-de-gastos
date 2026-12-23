@@ -4,7 +4,7 @@ import { inbox, type Data } from './lib/bank'
 import { addMonths, amountIn, best, brl, dueDate, installments, monthDiff, monthName, occursIn, project, summarize, type Entry, type Month } from './lib/finance'
 import { Donut } from './Donut'
 import { QuickAdd, type Draft } from './QuickAdd'
-import { Blocks, CategoryIcon, Money, Segments } from './ui'
+import { Blocks, CategoryIcon, Money, Segments, ThemeButton } from './ui'
 
 const dayLabel = (iso: string, today: string) =>
   iso === today ? 'Hoje' : new Date(`${iso}T12:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })
@@ -47,6 +47,7 @@ export function HomeView({ data, month, today, syncing, setMonth, update, onEdit
         <h1>{monthName(month)}</h1>
         <button className="round white" onClick={() => setMonth(addMonths(month, 1))} aria-label="Próximo mês"><ChevronRight size={20} /></button>
       </div>
+      <ThemeButton />
       {pending > 0
         ? <button className="bank" onClick={onInbox} aria-label={`Revisar ${pending} do banco`}><Inbox size={18} /><span>Revisar do banco</span><b>{pending}</b></button>
         : <button className="bank" onClick={onSync} disabled={syncing} aria-label={syncing ? 'Buscando…' : 'Buscar nos bancos'}><RefreshCw size={18} /><span>{syncing ? 'Buscando…' : 'Buscar nos bancos'}</span></button>}

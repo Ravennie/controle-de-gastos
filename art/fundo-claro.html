@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Fundo claro do app</title>
+<style>body{margin:0;background:#e9e9eb}canvas{display:block}</style>
+<canvas id="fundo" width="1920" height="1200"></canvas>
+<script>
+// Metal escovado: base prata, reflexos largos, riscos horizontais finos e um toque de rosa à direita
+let seed = 7
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+const c = document.getElementById('fundo'), g = c.getContext('2d'), W = c.width, H = c.height
+const base = g.createLinearGradient(0, 0, W, H)
+for (const [p, k] of [[0, '#dcdcde'], [.3, '#efeff1'], [.55, '#e3e3e5'], [.8, '#f4f4f5'], [1, '#dededf']]) base.addColorStop(p, k)
+g.fillStyle = base; g.fillRect(0, 0, W, H)
+const glow = (x, y, r, color, sy) => { g.save(); g.translate(x, y); g.scale(1, sy); const k = g.createRadialGradient(0, 0, 0, 0, 0, r); k.addColorStop(0, color); k.addColorStop(1, color.replace(/[\d.]+\)$/, '0)')); g.fillStyle = k; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore() }
+glow(1900, 820, 800, 'rgba(224,0,122,.20)', .55); glow(500, 200, 900, 'rgba(255,255,255,.55)', .4)
+for (let i = 0; i < 5200; i++) {
+  const len = 120 + rnd() * 900, x = rnd() * (W + 400) - 400, y = rnd() * H, a = .012 + rnd() * .04, v = rnd() < .5 ? '255,255,255' : '70,70,74'
+  const k = g.createLinearGradient(x, 0, x + len, 0); k.addColorStop(0, `rgba(${v},0)`); k.addColorStop(.5, `rgba(${v},${a * (v[0] === '2' ? 2 : 1)})`); k.addColorStop(1, `rgba(${v},0)`)
+  g.fillStyle = k; g.fillRect(x, y, len, 1)
+}
+</script>

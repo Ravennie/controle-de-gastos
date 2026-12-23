@@ -1,6 +1,8 @@
 // Anel de luz das telas de entrada. Vale para o login e para o cofre: <light-ring></light-ring>
-const COLORS = ['#aadae6', '#f4efee', '#cdbbb9', '#f05026', '#f4aa91']
-const STREAKS = ['170,218,230', '244,239,238', '73,150,170', '240,80,38', '244,170,145']
+const DARK = { mix: 'lighter', dots: ['#ffffff', '#f5f5f7', '#8b8b90', '#e0007a', '#ff2d95'], streaks: ['255,255,255', '245,245,247', '122,122,128', '224,0,122', '255,45,149'], ring: [[0, '#ffffff'], [.16, '#c7c7cc'], [.3, '#ff2d95'], [.45, '#e0007a'], [.58, '#e0007a'], [.7, '#8b8b90'], [.85, '#7a7a80'], [1, '#ffffff']] }
+// Fundo claro: a luz não soma, então o anel vira tinta preta, prata e rosa
+const LIGHT = { mix: 'source-over', dots: ['#1d1d1f', '#6e6e73', '#a1a1a6', '#e0007a', '#ff2d95'], streaks: ['142,142,147', '110,110,115', '180,180,186', '224,0,122', '255,45,149'], ring: [[0, '#1d1d1f'], [.16, '#6e6e73'], [.3, '#ff2d95'], [.45, '#e0007a'], [.58, '#e0007a'], [.7, '#8b8b90'], [.85, '#8e8e93'], [1, '#1d1d1f']] }
+const palette = () => document.documentElement.dataset.theme === 'light' ? LIGHT : DARK
 const TAU = Math.PI * 2, REACH = 170
 
 /** Rastro macio pronto para esticar: forte à esquerda, some à direita e nas bordas. */
@@ -17,12 +19,13 @@ const trail = rgb => {
 
 class LightRing extends HTMLElement {
   connectedCallback() {
+    this.colors = palette()
     this.canvas = this.appendChild(document.createElement('canvas'))
     this.canvas.setAttribute('aria-hidden', 'true')
     this.g = this.canvas.getContext('2d')
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches
     this.mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, goal: 0, speed: 0 }
-    this.trails = STREAKS.map(trail)
+    this.trails = this.colors.streaks.map(trail)
     const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 1.2
     this.dots = Array.from({ length: innerWidth < 700 ? 1700 : 4400 }, () => {
       const a = Math.random() * TAU, warm = Math.sin(a) > .2 && Math.cos(a) > -.8, far = this.still ? 0 : 1
@@ -80,7 +83,7 @@ class LightRing extends HTMLElement {
     const { g, w, h, r, mouse: m } = this, ease = 1 - Math.pow(.86, step)
     m.x += (m.tx - m.x) * ease; m.y += (m.ty - m.y) * ease; m.on += (m.goal - m.on) * ease * .6; m.speed *= Math.pow(.95, step)
     const cx = w / 2 + (m.x - w / 2) * .014 * m.on, cy = h / 2 + (m.y - h / 2) * .014 * m.on
-    g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'
+    g.clearRect(0, 0, w, h); g.globalCompositeOperation = this.colors.mix
 
     // Rastros à direita: respiram devagar e esticam com a velocidade do mouse
     for (const l of this.lines) {
@@ -97,7 +100,7 @@ class LightRing extends HTMLElement {
       path[i ? 'lineTo' : 'moveTo'](cx + c * (r + push), cy + s * (r + push))
     }
     const ring = g.createConicGradient(-Math.PI / 2 + Math.sin(t * .00025) * .25, cx, cy)
-    for (const [p, c] of [[0, '#e6f2f5'], [.16, '#82c3d4'], [.3, '#f08a68'], [.45, '#f05026'], [.58, '#e8694a'], [.7, '#cda096'], [.85, '#4996aa'], [1, '#e6f2f5']]) ring.addColorStop(p, c)
+    for (const [p, c] of this.colors.ring) ring.addColorStop(p, c)
     g.strokeStyle = ring; g.lineJoin = 'round'
     for (let i = 0; i < 16; i++) { g.lineWidth = 6 + i * i * .5; g.globalAlpha = .075 * (1 - i / 17) * (1 + m.on * .3); g.stroke(path) }
     g.lineWidth = 2.5; g.globalAlpha = .95; g.stroke(path)
@@ -117,7 +120,7 @@ class LightRing extends HTMLElement {
       }
       p.vx = (p.vx - p.x * spring) * drag; p.vy = (p.vy - p.y * spring) * drag
       p.x += p.vx * step; p.y += p.vy * step
-      if (p.color !== color) { color = p.color; g.fillStyle = COLORS[color] }
+      if (p.color !== color) { color = p.color; g.fillStyle = this.colors.dots[color] }
       const size = p.size * (1 + glow * .9)
       g.globalAlpha = Math.min(1, p.light + glow * .6)
       g.fillRect(bx + p.x, by + p.y, size, size)

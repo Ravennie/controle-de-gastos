@@ -10,7 +10,8 @@ import { HomeView } from './Home'
 import type { Draft } from './QuickAdd'
 import { InstallmentsView, SheetView } from './Plan'
 import { InboxSheet, ReduceView, SettingsView } from './Views'
-import { Logo } from './ui'
+import { Credit } from './Credit'
+import { Logo, ThemeButton } from './ui'
 
 type Tab = 'month' | 'sheet' | 'plans' | 'reduce' | 'settings'
 const TABS: [Tab, string, typeof Settings][] = [['month', 'Início', House], ['sheet', 'Planilha', Table2], ['plans', 'Parcelas', CreditCard], ['reduce', 'Reduzir', Scissors], ['settings', 'Ajustes', Settings]]
@@ -117,9 +118,11 @@ export function App() {
           onPasskey={async p => { await vault!.enablePasskey(p); setNotice('Biometria ativada.') }}
           offPasskey={() => void vault!.disablePasskey().then(() => setNotice('Biometria desativada.'))} />}
       </main>
+      <Credit />
       <nav className="nav" aria-label="Principal">
         <Logo />
         {TABS.map(([id, label, Icon]) => <button key={id} aria-current={tab === id ? 'page' : undefined} onClick={() => go(id)}><Icon size={20} /><span>{label}</span></button>)}
+        <ThemeButton />
       </nav>
       {form && <EntryForm entry={form.entry} nature={form.nature} draft={form.draft} month={form.month} today={today} onClose={() => setForm(null)}
         onSave={e => { update(d => ({ ...d, entries: d.entries.some(x => x.id === e.id) ? d.entries.map(x => (x.id === e.id ? e : x)) : [...d.entries, e] })); setForm(null) }}

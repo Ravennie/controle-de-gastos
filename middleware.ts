@@ -4,7 +4,7 @@ import { hasSession } from './server/session.js'
 
 export const config = {
   runtime: 'nodejs',
-  matcher: ['/((?!login\\.(?:html|css|js)$|api/login$|manifest\\.webmanifest$|icon-\\d+\\.png$|fonts/[a-z]+\\.woff2$|art/(?:fundo\\.jpg|anel\\.js)$).*)'],
+  matcher: ['/((?!login\\.(?:html|css|js)$|api/login$|manifest\\.webmanifest$|icon-\\d+\\.png$|fonts/[a-z]+\\.woff2$|art/(?:fundo(?:-claro)?\\.jpg|(?:anel|tema)\\.js)$).*)'],
 }
 
 export default function middleware(req: Request) {

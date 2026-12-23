@@ -24,7 +24,7 @@ export function Donut({ slices, total, children }: { slices: Slice[]; total: num
   return <>
     <div className="donut">
       <svg viewBox="0 0 200 200" aria-hidden>
-        <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f4efee" fillOpacity=".08" /><rect width="2.4" height="6" fill="#cdbbb9" fillOpacity=".75" /></pattern></defs>
+        <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="currentColor" fillOpacity=".08" /><rect width="2.4" height="6" fill="#8b8b90" fillOpacity=".75" /></pattern></defs>
         {list.length < 2 && <circle cx="100" cy="100" r={(OUT + IN) / 2} strokeWidth={OUT - IN} className={`whole ${list[0]?.tone ?? list[0]?.key ?? 'none'}`} />}
         {list.length > 1 && list.map(s => {
           const from = at; at += (s.value / total) * Math.PI * 2

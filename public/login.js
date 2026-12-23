@@ -1,4 +1,5 @@
-const form = document.querySelector('form'), error = document.querySelector('.error'), button = document.querySelector('button')
+const form = document.querySelector('form'), error = document.querySelector('.error'), button = document.querySelector('form button')
+document.querySelector('.theme').addEventListener('click', () => tema.set(tema.shown() === 'light' ? 'dark' : 'light'))
 form.addEventListener('submit', async e => {
   e.preventDefault()
   button.disabled = true; error.hidden = true

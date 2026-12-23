@@ -2,7 +2,7 @@ import { createElement, useState, type FormEvent } from 'react'
 import { ArrowRight, Fingerprint } from 'lucide-react'
 import { MIN_PASS, Vault, type Envelope } from './lib/vault'
 import { emptyData, type Data } from './lib/bank'
-import { Logo } from './ui'
+import { Logo, ThemeButton } from './ui'
 
 type Opened = (vault: Vault<Data> | null, data: Data) => void
 
@@ -34,6 +34,7 @@ export function Lock({ env, onOpen, onDemo }: { env?: Envelope; onOpen: Opened; 
   return (
     <main className="lock">
       {createElement('light-ring')}
+      <ThemeButton />
       <div className="lock-body">
         <div className="brand"><Logo />Folgômetro</div>
         <h1>{env ? 'Seu dinheiro, mês a mês.' : 'Veja a folga antes do mês chegar.'}</h1>

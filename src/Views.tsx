@@ -3,7 +3,7 @@ import { Download, Fingerprint, Lock, LogOut } from 'lucide-react'
 import { acceptAll, apply, inbox, suggest, type Data } from './lib/bank'
 import { amountIn, brl, byCategory, monthName, occursIn, risingCategories, summarize } from './lib/finance'
 import { Donut } from './Donut'
-import { CategoryIcon, Money, Sheet } from './ui'
+import { CategoryIcon, Money, Sheet, useTheme, type Theme } from './ui'
 
 // ---------------------------------------------------------------- Reduzir
 export function ReduceView({ data, today }: { data: Data; today: string }) {
@@ -46,7 +46,10 @@ export function ReduceView({ data, today }: { data: Data; today: string }) {
 
 // ---------------------------------------------------------------- Ajustes
 interface SettingsProps { data: Data; demo: boolean; syncing: boolean; hasPasskey: boolean; onSync: () => void; onLock: () => void; onLogout: () => void; onBackup: () => void; onPasskey: (pass: string) => Promise<void>; offPasskey: () => void }
+const THEMES: [Theme, string][] = [['dark', 'Escuro'], ['light', 'Claro'], ['system', 'Sistema']]
+
 export function SettingsView({ data, demo, syncing, hasPasskey, onSync, onLock, onLogout, onBackup, onPasskey, offPasskey }: SettingsProps) {
+  const theme = useTheme()
   const [asking, setAsking] = useState(false)
   const [pass, setPass] = useState('')
   const [error, setError] = useState('')
@@ -62,6 +65,8 @@ export function SettingsView({ data, demo, syncing, hasPasskey, onSync, onLock, 
       <h2>Bancos</h2>
       {data.accounts.length > 0 && <ul className="list plain">{data.accounts.map(a => <li key={a.id}><span className="row"><CategoryIcon name="Impostos e taxas" /><span className="row-text"><strong>{a.bank}</strong><small>{a.name}{a.type === 'CREDIT' && ' · cartão'}</small></span><span className="value">{brl(a.balance)}</span></span></li>)}</ul>}
       {!demo && <button className="primary" disabled={syncing} onClick={onSync}>{syncing ? 'Buscando…' : 'Buscar agora'}</button>}
+      <h2>Aparência</h2>
+      <div className="segments" role="group" aria-label="Aparência">{THEMES.map(([id, label]) => <button key={id} aria-pressed={theme === id} onClick={() => { window.tema?.set(id) }}>{label}</button>)}</div>
       <h2>Segurança</h2>
       {demo ? <p className="hint">Você está vendo dados de exemplo. Nada é salvo.</p> : <>
         <button className="setting" onClick={() => (hasPasskey ? offPasskey() : setAsking(true))}><Fingerprint size={20} /><span><strong>{hasPasskey ? 'Desativar biometria' : 'Ativar biometria'}</strong><small>Digital ou rosto, neste aparelho</small></span></button>

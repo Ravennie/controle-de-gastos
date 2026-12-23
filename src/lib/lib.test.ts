@@ -154,7 +154,7 @@ describe('servidor', () => {
     expect(middleware(new Request('http://x/', { headers: { cookie: cookie() } })).headers.get('x-middleware-next')).toBe('1')
     const m = new RegExp(`^${gate.matcher[0]}$`)
     for (const p of ['/', '/index.html', '/assets/a.js', '/api/sync', '/sw.js', '/api/login/x', '/login.html/x']) expect(m.test(p), p).toBe(true)
-    for (const p of ['/login.html', '/login.js', '/api/login', '/icon-192.png', '/fonts/inter.woff2', '/art/fundo.jpg', '/art/anel.js']) expect(m.test(p), p).toBe(false)
+    for (const p of ['/login.html', '/login.js', '/api/login', '/icon-192.png', '/fonts/inter.woff2', '/art/fundo.jpg', '/art/fundo-claro.jpg', '/art/anel.js', '/art/tema.js']) expect(m.test(p), p).toBe(false)
   })
   it('sincronização exige sessão', async () => {
     env()

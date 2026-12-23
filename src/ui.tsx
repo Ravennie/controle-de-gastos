@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import {
-  Baby, Banknote, Bus, Car, CircleDollarSign, GraduationCap, HeartPulse, House, Landmark, PartyPopper, Plug, Repeat, ShoppingBag, ShoppingCart, Utensils, X, type LucideIcon,
+  Baby, Banknote, Bus, Car, CircleDollarSign, GraduationCap, HeartPulse, House, Landmark, Moon, PartyPopper, Plug, Repeat, ShoppingBag, ShoppingCart, Sun, Utensils, X, type LucideIcon,
 } from 'lucide-react'
 import { brl } from './lib/finance'
 
@@ -62,4 +62,14 @@ export function Blocks({ done, total }: { done: number; total: number }) {
 }
 
 /** Medidor da folga: coral é o que saiu, azul é o que sobra. */
-export const Logo = () => <svg className="logo" aria-hidden viewBox="4 5 92 84"><g fill="none" strokeWidth="13" strokeLinecap="round"><path stroke="#e34b26" d="M23.13 76.87A38 38 0 0 1 65.46 15.29"/><path stroke="#a3d0db" d="M81.50 28.75A38 38 0 0 1 76.87 76.87"/><path stroke="#f4efee" strokeWidth="9" d="M50 50 63.50 33.91"/></g></svg>
+export type Theme = 'dark' | 'light' | 'system'
+declare global { interface Window { tema?: { get: () => Theme; shown: () => 'dark' | 'light'; set: (t: Theme) => void } } }
+const onTheme = (f: () => void) => { addEventListener('tema', f); return () => removeEventListener('tema', f) }
+export const useTheme = () => useSyncExternalStore(onTheme, () => window.tema?.get() ?? 'dark')
+export function ThemeButton() {
+  const light = useSyncExternalStore(onTheme, () => window.tema?.shown() === 'light')
+  const label = light ? 'Usar tema escuro' : 'Usar tema claro'
+  return <button type="button" className="theme" aria-label={label} title={label} onClick={() => window.tema?.set(light ? 'dark' : 'light')}>{light ? <Moon size={19} /> : <Sun size={19} />}</button>
+}
+
+export const Logo = () => <svg className="logo" aria-hidden viewBox="4 5 92 84"><g fill="none" strokeWidth="13" strokeLinecap="round"><path stroke="#e0007a" d="M23.13 76.87A38 38 0 0 1 65.46 15.29"/><path stroke="#8b8b90" d="M81.50 28.75A38 38 0 0 1 76.87 76.87"/><path stroke="currentColor" strokeWidth="9" d="M50 50 63.50 33.91"/></g></svg>
