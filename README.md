@@ -4,7 +4,7 @@
 
 App de controle de gastos (PWA) para planejar o mês: entradas, contas fixas, parcelas e a folga de cada mês. Os dados ficam cifrados no seu aparelho; o servidor só consulta a Pluggy, e apenas se você conectar os bancos.
 
-https://github.com/user-attachments/assets/17b4e36e-2559-45fe-b6af-851d6940da27
+https://github.com/user-attachments/assets/ae28dace-a9cf-4f77-b8e1-7d8457397ec6
 
 **Guia de instalação passo a passo: https://folgometro.vercel.app**
 
